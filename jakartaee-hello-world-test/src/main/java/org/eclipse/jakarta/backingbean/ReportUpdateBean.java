@@ -25,6 +25,7 @@ public class ReportUpdateBean implements Serializable {
     }
     
     public String saveReport() {
+    	reportRepository.update(selectedReport, selectedReport.getTitle(), selectedReport.getDetail());
     	return "/reportList.xhtml?faces-redirect=true";
     }
 

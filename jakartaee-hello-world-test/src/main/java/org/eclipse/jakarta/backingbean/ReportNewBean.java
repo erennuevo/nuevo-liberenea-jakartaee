@@ -6,6 +6,9 @@ import org.eclipse.jakarta.infrastracture.repository.ReportRepository;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 
 @Named @RequestScoped
@@ -13,6 +16,10 @@ public class ReportNewBean{
     @NotBlank(message = "You cannot leave the title blank.")
     private String title;
     private String detail;
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
     @Inject
     private ReportRepository reportRepository;

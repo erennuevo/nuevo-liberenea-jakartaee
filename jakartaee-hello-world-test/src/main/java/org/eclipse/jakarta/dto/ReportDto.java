@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 
 public class ReportDto implements Serializable {
     @NotBlank(message = "You cannot leave the title blank.")
+    private int id;
     private String title;
     private String detail;
 
@@ -14,6 +15,14 @@ public class ReportDto implements Serializable {
     public ReportDto(String title, String detail) {
         this.title = title;
         this.detail = detail;
+    }
+    
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getTitle() {
